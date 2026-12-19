@@ -20,7 +20,7 @@ Het script meldt eerst *UNOFFICIAL SOURCE*, omdat het niet uit de officiële rep
 
 Daarna maakt het een LXC aan en bouwt het de nieuwste release van Platenkast. Dat bouwen duurt enkele minuten.
 De juiste Rust-versie wordt daarvoor opgehaald bij rust-lang.org.
-Na afloop staat de app op `http://<ip-adres>:8080`.
+Na afloop staat de app op `http://<ip-adres>:8080`. Open die meteen: de eerste bezoeker kiest het wachtwoord.
 
 Standaardinstellingen van de container:
 
@@ -62,13 +62,30 @@ update
 ```
 
 Dit installeert de nieuwste release van Platenkast, als die er is. Je instellingen en collectie blijven staan.
+Start de nieuwe versie niet goed, dan komt de vorige vanzelf terug. Zelf terug naar de vorige versie:
+
+```bash
+/opt/platenkast/deploy/terug.sh
+```
+
+## Platenkast verwijderen
+
+Verwijder de container in Proxmox, of alleen de app:
+
+```bash
+/opt/platenkast/deploy/uninstall.sh
+```
+
+Je collectie en instellingen blijven dan staan. Alles over beheer staat in de
+[documentatie van Platenkast](https://github.com/wilfredsmit/platenkast/blob/main/docs/INSTALL.md).
 
 ## Bestanden in de container
 
 | Pad | Inhoud |
 |---|---|
 | `/etc/platenkast.env` | Discogs-token en luisteradres |
-| `/var/lib/platenkast` | database en hoezen |
+| `/var/lib/platenkast` | database, hoezen en back-ups |
+| `/usr/local/lib/platenkast` | de vorige versie |
 | `/opt/platenkast` | broncode, wordt bij elke update vervangen |
 
 ## Indeling van deze repository
