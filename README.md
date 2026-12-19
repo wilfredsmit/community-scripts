@@ -19,6 +19,7 @@ Het script meldt eerst *UNOFFICIAL SOURCE*, omdat het niet uit de officiële rep
 *Cancel* staat standaard geselecteerd.
 
 Daarna maakt het een LXC aan en bouwt het de nieuwste release van Platenkast. Dat bouwen duurt enkele minuten.
+De juiste Rust-versie wordt daarvoor opgehaald bij rust-lang.org.
 Na afloop staat de app op `http://<ip-adres>:8080`.
 
 Standaardinstellingen van de container:
